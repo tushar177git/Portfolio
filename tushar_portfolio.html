@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tushar &mdash; Developer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#08090d;--bg2:#0e0f17;--bg3:#13141f;--accent:#00e5ff;--accent2:#7c3aed;--accent3:#00ffa3;--text:#c9cfe8;--text-muted:#5a6180;--border:rgba(0,229,255,0.12);--border-hover:rgba(0,229,255,0.35);--glow:0 0 20px rgba(0,229,255,0.25);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.7;overflow-x:hidden;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:9999;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(8,9,13,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.05rem;color:var(--accent);letter-spacing:0.1em;cursor:pointer;}
+.nav-logo span{color:var(--text-muted);}
+.nav-tabs{display:flex;}
+.nav-tab{padding:0.5rem 1.1rem;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;border:none;background:none;font-family:'JetBrains Mono',monospace;border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s;}
+.nav-tab:hover{color:var(--accent);}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.tab-num{color:var(--accent3);margin-right:0.35rem;font-size:0.62rem;}
+.page{display:none;min-height:100vh;padding-top:68px;position:relative;z-index:1;}
+.page.active{display:block;animation:pageIn 0.4s ease;}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.inner{max-width:1080px;margin:0 auto;padding:4rem 3rem;}
+.section-header{display:flex;align-items:center;gap:1.5rem;margin-bottom:3rem;}
+.section-num{font-family:'Orbitron',monospace;font-size:0.68rem;color:var(--accent);letter-spacing:0.2em;}
+h2.section-title{font-family:'Orbitron',monospace;font-size:clamp(1.3rem,2.5vw,2rem);font-weight:700;color:#fff;letter-spacing:0.05em;}
+.section-line{flex:1;height:1px;background:linear-gradient(to right,var(--border-hover),transparent);}
+.divider{height:1px;background:var(--border);margin:3.5rem 0;}
+.btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.6rem 1.4rem;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all 0.22s;cursor:pointer;border:none;}
+.btn-primary{background:var(--accent);color:#000;border:1px solid var(--accent);font-weight:700;}
+.btn-primary:hover{background:transparent;color:var(--accent);box-shadow:var(--glow);}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border-hover);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.hero-strip{background:var(--bg2);border-bottom:1px solid var(--border);padding:3.5rem 3rem 3rem;display:flex;align-items:center;gap:3rem;position:relative;overflow:hidden;}
+.hero-strip::after{content:'';position:absolute;right:-60px;top:-60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,0.05) 0%,transparent 70%);pointer-events:none;}
+.avatar{flex-shrink:0;width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:900;color:#fff;border:3px solid var(--border-hover);box-shadow:0 0 30px rgba(0,229,255,0.2);}
+.hero-tag{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent3);margin-bottom:0.5rem;}
+.hero-name{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2rem,4vw,3.2rem);color:#fff;margin-bottom:0.4rem;text-shadow:0 0 30px rgba(0,229,255,0.2);}
+.hero-role{font-family:'Orbitron',monospace;font-size:0.88rem;color:var(--accent);margin-bottom:1rem;letter-spacing:0.05em;}
+.hero-desc{font-size:0.84rem;color:var(--text-muted);max-width:560px;line-height:1.9;margin-bottom:1.25rem;}
+.hero-btns{display:flex;gap:0.75rem;flex-wrap:wrap;}
+.about-body{display:grid;grid-template-columns:1.1fr 0.9fr;gap:3.5rem;align-items:start;}
+.about-text p{color:var(--text-muted);font-size:0.86rem;line-height:1.95;margin-bottom:0.9rem;}
+.about-text p strong{color:var(--accent);font-weight:500;}
+.contact-block{margin-top:2rem;}
+.contact-title{font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--accent);margin-bottom:0.9rem;text-transform:uppercase;}
+.contact-row{display:flex;align-items:flex-start;gap:0.7rem;font-size:0.79rem;margin-bottom:0.6rem;}
+.c-icon{color:var(--accent3);flex-shrink:0;}
+.c-val{color:var(--text-muted);}
+.c-val a{color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+.c-val a:hover{color:var(--accent);}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1.2rem;transition:border-color 0.2s;}
+.stat-card:hover{border-color:var(--border-hover);}
+.stat-num{font-family:'Orbitron',monospace;font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:0.2rem;}
+.stat-label{font-size:0.67rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;}
+.logo-strip{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:1rem;}
+.logo-item{display:flex;flex-direction:column;align-items:center;gap:0.35rem;}
+.logo-item img{width:30px;height:30px;filter:grayscale(0.2);transition:transform 0.2s,filter 0.2s;}
+.logo-item img:hover{transform:scale(1.18);filter:none;}
+.logo-item span{font-size:0.57rem;color:var(--text-muted);letter-spacing:0.06em;}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;}
+.edu-card{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:1.5rem;transition:all 0.22s;position:relative;overflow:hidden;}
+.edu-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--accent),var(--accent2));opacity:0;transition:opacity 0.22s;}
+.edu-card.lit::before,.edu-card:hover::before{opacity:1;}
+.edu-card:hover{border-color:var(--border-hover);transform:translateY(-2px);}
+.edu-year{font-size:0.67rem;color:var(--accent3);letter-spacing:0.12em;margin-bottom:0.5rem;}
+.edu-degree{font-family:'Orbitron',monospace;font-size:0.83rem;font-weight:700;color:#fff;margin-bottom:0.3rem;line-height:1.4;}
+.edu-institute{font-size:0.77rem;color:var(--accent);margin-bottom:0.5rem;}
+.edu-desc{font-size:0.76rem;color:var(--text-muted);line-height:1.8;}
+.edu-badge{display:inline-block;margin-top:0.75rem;font-size:0.63rem;padding:0.2rem 0.6rem;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);color:var(--accent);border-radius:2px;letter-spacing:0.08em;}
+#page-resume{background:var(--bg2);}
+.summary-box{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1.5rem;margin-bottom:2.5rem;}
+.summary-box p{font-size:0.84rem;color:var(--text-muted);line-height:1.95;}
+.summary-box p strong{color:var(--accent);font-weight:500;}
+.resume-layout{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;}
+.res-col-title{font-family:'Orbitron',monospace;font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.4rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border);}
+.timeline{position:relative;}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:var(--border);}
+.tl-item{padding-left:1.7rem;margin-bottom:2.1rem;position:relative;}
+.tl-item::before{content:'';position:absolute;left:-4px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--bg2);box-shadow:0 0 8px rgba(0,229,255,0.5);}
+.tl-date{font-size:0.67rem;color:var(--accent3);letter-spacing:0.1em;margin-bottom:0.2rem;}
+.tl-role{font-weight:500;color:#fff;font-size:0.88rem;margin-bottom:0.15rem;}
+.tl-org{font-size:0.75rem;color:var(--accent);margin-bottom:0.5rem;}
+.tl-desc{font-size:0.76rem;color:var(--text-muted);line-height:1.85;}
+.tl-bullets{list-style:none;margin-top:0.4rem;}
+.tl-bullets li{font-size:0.75rem;color:var(--text-muted);line-height:1.8;padding-left:1rem;position:relative;margin-bottom:0.15rem;}
+.tl-bullets li::before{content:'\25B8';position:absolute;left:0;color:var(--accent3);}
+.tl-logos{display:flex;gap:0.5rem;align-items:center;margin:0.5rem 0;}
+.tl-logos img{width:18px;height:18px;}
+.resume-cta{margin-top:2.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+#page-skills{background:var(--bg);}
+.skills-wrapper{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.4rem;}
+.skill-cat{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:1.4rem;}
+.skill-cat-name{font-family:'Orbitron',monospace;font-size:0.64rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent3);margin-bottom:1.2rem;padding-bottom:0.65rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.4rem;}
+.skill-cat-name img{width:16px;height:16px;}
+.sk-item{margin-bottom:0.9rem;}
+.sk-item:last-child{margin-bottom:0;}
+.sk-row{display:flex;justify-content:space-between;font-size:0.77rem;margin-bottom:0.28rem;color:var(--text);}
+.sk-pct{color:var(--accent);}
+.sk-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;}
+.sk-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;width:0;transition:width 1.2s cubic-bezier(0.4,0,0.2,1);}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;}
+.proj-card{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:1.6rem;transition:all 0.22s;position:relative;overflow:hidden;}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.22s;}
+.proj-card:hover{border-color:var(--border-hover);transform:translateY(-3px);box-shadow:0 10px 36px rgba(0,0,0,0.4);}
+.proj-card:hover::before{opacity:1;}
+.proj-num{font-family:'Orbitron',monospace;font-size:0.6rem;color:var(--accent);letter-spacing:0.2em;margin-bottom:0.55rem;}
+.proj-name{font-family:'Orbitron',monospace;font-size:0.88rem;font-weight:700;color:#fff;margin-bottom:0.6rem;line-height:1.4;}
+.proj-tech-logos{display:flex;gap:0.5rem;align-items:center;margin-bottom:0.75rem;}
+.proj-tech-logos img{width:22px;height:22px;transition:transform 0.2s;}
+.proj-tech-logos img:hover{transform:scale(1.2);}
+.proj-desc{font-size:0.79rem;color:var(--text-muted);margin-bottom:0.9rem;line-height:1.85;}
+.proj-hi{margin-bottom:0.9rem;}
+.proj-hi span{display:block;font-size:0.72rem;color:var(--accent3);line-height:1.8;}
+.proj-hi span::before{content:'\25B8 ';}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem;}
+.tag{font-size:0.65rem;padding:0.2rem 0.55rem;background:rgba(0,229,255,0.07);border:1px solid rgba(0,229,255,0.2);border-radius:2px;color:var(--accent);letter-spacing:0.04em;}
+.proj-link{font-size:0.69rem;color:var(--text-muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;}
+.proj-link:hover{color:var(--accent);}
+footer{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--border);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:0.88rem;color:var(--accent);}
+.footer-copy{font-size:0.69rem;color:var(--text-muted);}
+.footer-socials{display:flex;gap:1.25rem;}
+.footer-socials a{font-size:0.69rem;color:var(--text-muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;}
+.footer-socials a:hover{color:var(--accent);}
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+#page-interests{background:var(--bg);}
+.interest-hero{background:var(--bg2);border-bottom:1px solid var(--border);padding:3rem 3rem 2.5rem;display:flex;align-items:center;gap:2.5rem;position:relative;overflow:hidden;}
+.interest-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,0.08) 0%,rgba(0,229,255,0.04) 60%,transparent 100%);pointer-events:none;}
+.ih-icon{flex-shrink:0;width:90px;height:90px;border-radius:16px;background:linear-gradient(135deg,#1a0533,#3d1070);border:1px solid rgba(124,58,237,0.5);display:flex;align-items:center;justify-content:center;font-size:2.4rem;box-shadow:0 0 30px rgba(124,58,237,0.3);}
+.ih-tag{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:#a78bfa;margin-bottom:0.5rem;}
+.ih-name{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(1.6rem,3.5vw,2.8rem);color:#fff;margin-bottom:0.4rem;}
+.ih-sub{font-size:0.84rem;color:var(--text-muted);max-width:600px;line-height:1.9;}
+.tester-box{background:linear-gradient(135deg,rgba(124,58,237,0.08),rgba(0,229,255,0.05));border:1px solid rgba(124,58,237,0.3);border-radius:6px;padding:1.75rem;margin-bottom:3rem;position:relative;overflow:hidden;}
+.tester-box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--accent2),var(--accent));}
+.tester-box-title{font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.2em;color:#a78bfa;margin-bottom:1rem;text-transform:uppercase;}
+.tester-skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.tester-skill{display:flex;align-items:flex-start;gap:0.75rem;background:rgba(0,0,0,0.2);border-radius:4px;padding:0.9rem;border:1px solid rgba(124,58,237,0.15);}
+.ts-icon{font-size:1.1rem;flex-shrink:0;margin-top:0.1rem;}
+.ts-name{font-size:0.78rem;color:#fff;font-weight:500;margin-bottom:0.2rem;}
+.ts-desc{font-size:0.71rem;color:var(--text-muted);line-height:1.7;}
+.gaming-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:3rem;}
+.game-stat{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:1.1rem;text-align:center;transition:border-color 0.2s;}
+.game-stat:hover{border-color:rgba(124,58,237,0.4);}
+.gs-num{font-family:'Orbitron',monospace;font-size:1.7rem;font-weight:700;color:#a78bfa;line-height:1;margin-bottom:0.2rem;}
+.gs-label{font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:3rem;}
+.game-card{border-radius:6px;overflow:hidden;border:1px solid var(--border);transition:all 0.25s;}
+.game-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.5);}
+.game-banner{width:100%;height:160px;display:flex;align-items:flex-end;padding:1rem 1.25rem;position:relative;overflow:hidden;}
+.game-banner svg{position:absolute;inset:0;width:100%;height:100%;}
+.gbc{position:relative;z-index:1;}
+.gtitle{display:inline-block;font-family:'Orbitron',monospace;font-weight:900;font-size:1.05rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.8);letter-spacing:0.03em;}
+.gsub{font-size:0.68rem;color:rgba(255,255,255,0.7);letter-spacing:0.15em;text-transform:uppercase;margin-top:0.2rem;}
+.game-body{background:var(--bg2);padding:1.25rem;}
+.game-year{font-size:0.65rem;color:var(--accent3);letter-spacing:0.15em;margin-bottom:0.5rem;}
+.game-desc{font-size:0.78rem;color:var(--text-muted);line-height:1.85;margin-bottom:1rem;}
+.game-tested-label{font-size:0.63rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;font-family:'Orbitron',monospace;}
+.game-tested span{display:inline-block;font-size:0.66rem;padding:0.18rem 0.55rem;background:rgba(0,229,255,0.07);border:1px solid rgba(0,229,255,0.18);color:var(--accent);border-radius:2px;margin:0.15rem 0.15rem 0 0;}
+.tester-profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;}
+.pb-title{font-family:'Orbitron',monospace;font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border);}
+.profile-list{list-style:none;}
+.profile-list li{font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:flex-start;gap:0.6rem;}
+.profile-list li:last-child{border-bottom:none;}
+.profile-list li::before{content:'\25B8';color:#a78bfa;flex-shrink:0;margin-top:0.05rem;}
+.profile-list li strong{color:var(--text);font-weight:500;}
+.genre-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.gtag{font-size:0.68rem;padding:0.3rem 0.75rem;border-radius:3px;letter-spacing:0.05em;}
+.gtag.p{background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.35);color:#c4b5fd;}
+.gtag.s{background:rgba(0,229,255,0.07);border:1px solid rgba(0,229,255,0.2);color:var(--accent);}
+@media(max-width:768px){
+  nav{padding:0.85rem 1.25rem;}
+  .nav-tab{padding:0.4rem 0.5rem;font-size:0.58rem;}
+  .inner{padding:2.5rem 1.5rem;}
+  .hero-strip,.interest-hero{flex-direction:column;gap:1.5rem;padding:2rem 1.5rem;}
+  .about-body,.resume-layout,.tester-profile-grid{grid-template-columns:1fr;gap:2rem;}
+  footer{padding:1.5rem;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo" onclick="showPage('about')">TUSHAR<span>.dev</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('about')" id="tab-about"><span class="tab-num">01</span>About</button>
+    <button class="nav-tab" onclick="showPage('resume')" id="tab-resume"><span class="tab-num">02</span>Resume</button>
+    <button class="nav-tab" onclick="showPage('skills')" id="tab-skills"><span class="tab-num">03</span>Skills &amp; Projects</button>
+    <button class="nav-tab" onclick="showPage('interests')" id="tab-interests"><span class="tab-num">04</span>Interests</button>
+  </div>
+</nav>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page-about">
+  <div class="hero-strip">
+    <div class="avatar">T</div>
+    <div>
+      <div class="hero-tag">// Python Developer &middot; Backend Engineer &middot; CS Student</div>
+      <div class="hero-name">Tushar</div>
+      <div class="hero-role">Building intelligent systems from scratch</div>
+      <p class="hero-desc">Final-year Computer Science student from Mangalore, passionate about Python, Django, AI-powered applications, and backend systems.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="showPage('skills')">View Projects &rarr;</button>
+        <a href="https://github.com/tushar177git" target="_blank" class="btn btn-outline">GitHub</a>
+        <a href="https://www.linkedin.com/in/tushar-s-b8071b23b" target="_blank" class="btn btn-outline">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="inner">
+    <div class="section-header fade-in"><span class="section-num">01.</span><h2 class="section-title">About Me</h2><div class="section-line"></div></div>
+    <div class="about-body">
+      <div class="about-text fade-in">
+        <p>I'm a <strong>final-year B.Tech Computer Science student</strong> at Visvesvaraya Technological University, graduating in 2026. My core strength is backend development with Python and Django.</p>
+        <p>I've built projects spanning <strong>AI-powered web scrapers</strong> using LangChain and LLMs to <strong>real-time computer vision games</strong> with OpenCV and MediaPipe.</p>
+        <p>I trained intensively at <strong>QSpiders</strong> in Python full-stack development. Actively seeking an <strong>entry-level role</strong> where I can contribute and grow fast.</p>
+        <div class="contact-block">
+          <div class="contact-title">// Contact</div>
+          <div class="contact-row"><span class="c-icon">&#10022;</span><span class="c-val">Mangalore, Karnataka, India</span></div>
+          <div class="contact-row"><span class="c-icon">&#10022;</span><span class="c-val"><a href="mailto:thusharsurabhi999@gmail.com">thusharsurabhi999@gmail.com</a></span></div>
+          <div class="contact-row"><span class="c-icon">&#10022;</span><span class="c-val"><a href="tel:+918951693111">+91 8951693111</a></span></div>
+          <div class="contact-row"><span class="c-icon">&#10022;</span><span class="c-val"><a href="https://github.com/tushar177git" target="_blank">github.com/tushar177git</a></span></div>
+          <div class="contact-row"><span class="c-icon">&#10022;</span><span class="c-val"><a href="https://www.linkedin.com/in/tushar-s-b8071b23b" target="_blank">linkedin.com/in/tushar-s</a></span></div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Projects Built</div></div>
+          <div class="stat-card"><div class="stat-num">2026</div><div class="stat-label">Graduating Year</div></div>
+          <div class="stat-card"><div class="stat-num">70%</div><div class="stat-label">Effort Reduced (AI)</div></div>
+          <div class="stat-card"><div class="stat-num">90%+</div><div class="stat-label">Gesture Accuracy</div></div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <div class="contact-title">// Tech Stack</div>
+          <div class="logo-strip">
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"/><span>Python</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="Django" style="filter:invert(1) sepia(1) saturate(2) hue-rotate(90deg)"/><span>Django</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="Flask" style="filter:invert(0.85)"/><span>Flask</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" alt="Selenium"/><span>Selenium</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" alt="OpenCV"/><span>OpenCV</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL"/><span>MySQL</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt="SQLite"/><span>SQLite</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git"/><span>Git</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub" style="filter:invert(0.85)"/><span>GitHub</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JS"/><span>JS</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5"/><span>HTML5</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3"/><span>CSS3</span></div>
+            <div class="logo-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="Linux"/><span>Linux</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="section-header fade-in"><span class="section-num">02.</span><h2 class="section-title">Education</h2><div class="section-line"></div></div>
+    <div class="edu-grid fade-in">
+      <div class="edu-card lit">
+        <div class="edu-year">2022 &mdash; 2026</div>
+        <div class="edu-degree">B.Tech in Computer Science &amp; Engineering</div>
+        <div class="edu-institute">Visvesvaraya Technological University &middot; Karnataka</div>
+        <div class="edu-desc">Core coursework: Data Structures, Algorithms, OS, DBMS, Networks, Software Engineering. Final year focused on AI and backend systems.</div>
+        <span class="edu-badge">Currently Enrolled &middot; Final Year</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2024 &mdash; 2025</div>
+        <div class="edu-degree">Python Full Stack Training</div>
+        <div class="edu-institute">QSpiders (A Unit of Test Yantra) &middot; Bangalore</div>
+        <div class="edu-desc">Intensive training in Python, Django, MySQL, and SQL. Built real-world full-stack web applications with focus on backend architecture, OOP, and RESTful development.</div>
+        <span class="edu-badge">Completed</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Ongoing</div>
+        <div class="edu-degree">Self-Study &amp; Project-Based Learning</div>
+        <div class="edu-institute">LangChain &middot; OpenCV &middot; MediaPipe &middot; Flask</div>
+        <div class="edu-desc">Deep dives into LLM pipelines, computer vision, web scraping with Selenium &amp; BeautifulSoup, and AI-powered application design through hands-on projects.</div>
+        <span class="edu-badge">Ongoing</span>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">TUSHAR.dev</div>
+    <div class="footer-copy">&copy; 2026 &middot; Open to opportunities</div>
+    <div class="footer-socials">
+      <a href="https://github.com/tushar177git" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/tushar-s-b8071b23b" target="_blank">LinkedIn</a>
+      <a href="mailto:thusharsurabhi999@gmail.com">Email</a>
+    </div>
+  </footer>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page-resume">
+  <div class="inner">
+    <div class="section-header fade-in"><span class="section-num">02.</span><h2 class="section-title">Resume</h2><div class="section-line"></div></div>
+    <div class="summary-box fade-in">
+      <p>Final-year CS student skilled in <strong>Python, Django, and backend development</strong> with experience building scalable applications &mdash; including an <strong>AI-powered web scraping tool</strong> and a <strong>computer vision-based game</strong>. Strong problem-solving abilities, effective communicator. Seeking an entry-level technical role.</p>
+    </div>
+    <div class="resume-layout">
+      <div>
+        <div class="res-col-title fade-in">// Training &amp; Experience</div>
+        <div class="timeline">
+          <div class="tl-item fade-in">
+            <div class="tl-date">2024 &mdash; 2025</div>
+            <div class="tl-role">Python Full Stack Trainee</div>
+            <div class="tl-org">QSpiders (A Unit of Test Yantra) &middot; Bangalore</div>
+            <div class="tl-logos">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" title="Python"/>
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" title="Django" style="filter:invert(0.75) sepia(1) saturate(2) hue-rotate(100deg);"/>
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" title="MySQL"/>
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" title="SQLite"/>
+            </div>
+            <ul class="tl-bullets">
+              <li>Intensive training in Python, SQL, and Django focused on backend development</li>
+              <li>Built real-world applications using Django framework and MySQL database</li>
+              <li>Strengthened OOP concepts, database design, and RESTful development skills</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="res-col-title fade-in">// Education</div>
+        <div class="timeline" style="margin-bottom:2.5rem;">
+          <div class="tl-item fade-in">
+            <div class="tl-date">2022 &mdash; 2026</div>
+            <div class="tl-role">B.Tech in Computer Science</div>
+            <div class="tl-org">Visvesvaraya Technological University &middot; Karnataka</div>
+            <div class="tl-desc">Core subjects: DSA, OS, DBMS, Networks, Software Engineering.</div>
+          </div>
+          <div class="tl-item fade-in">
+            <div class="tl-date">2024 &mdash; 2025</div>
+            <div class="tl-role">Python Full Stack Training</div>
+            <div class="tl-org">QSpiders &middot; Bangalore</div>
+            <div class="tl-desc">Hands-on training in Python, Django, MySQL and full-stack web development.</div>
+          </div>
+        </div>
+        <div class="res-col-title fade-in">// Technical Skills</div>
+        <div class="timeline">
+          <div class="tl-item fade-in"><div class="tl-role">Programming</div><div class="tl-desc" style="margin-top:0.25rem;">Python &middot; OOP &middot; Problem Solving</div></div>
+          <div class="tl-item fade-in"><div class="tl-role">Backend</div><div class="tl-desc" style="margin-top:0.25rem;">Django &middot; Flask &middot; CRUD &middot; REST APIs</div></div>
+          <div class="tl-item fade-in"><div class="tl-role">Frontend</div><div class="tl-desc" style="margin-top:0.25rem;">HTML &middot; CSS &middot; JavaScript</div></div>
+          <div class="tl-item fade-in"><div class="tl-role">Database</div><div class="tl-desc" style="margin-top:0.25rem;">SQL &middot; MySQL &middot; SQLite</div></div>
+          <div class="tl-item fade-in"><div class="tl-role">Testing &amp; Automation</div><div class="tl-desc" style="margin-top:0.25rem;">Manual Testing &middot; Selenium &middot; BeautifulSoup</div></div>
+          <div class="tl-item fade-in"><div class="tl-role">AI &amp; Computer Vision</div><div class="tl-desc" style="margin-top:0.25rem;">LangChain &middot; Ollama &middot; OpenCV &middot; MediaPipe &middot; Streamlit</div></div>
+          <div class="tl-item fade-in"><div class="tl-role">Tools</div><div class="tl-desc" style="margin-top:0.25rem;">Git &middot; GitHub &middot; VS Code &middot; Linux (Basics)</div></div>
+        </div>
+        <div class="resume-cta fade-in">
+          <a href="mailto:thusharsurabhi999@gmail.com" class="btn btn-primary">&#9993; Hire Me</a>
+          <a href="https://www.linkedin.com/in/tushar-s-b8071b23b" target="_blank" class="btn btn-outline">LinkedIn &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">TUSHAR.dev</div>
+    <div class="footer-copy">&copy; 2026 &middot; Open to opportunities</div>
+    <div class="footer-socials">
+      <a href="https://github.com/tushar177git" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/tushar-s-b8071b23b" target="_blank">LinkedIn</a>
+      <a href="mailto:thusharsurabhi999@gmail.com">Email</a>
+    </div>
+  </footer>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page-skills">
+  <div class="inner">
+    <div class="section-header fade-in"><span class="section-num">03.</span><h2 class="section-title">Skills</h2><div class="section-line"></div></div>
+    <div class="skills-wrapper fade-in">
+      <div class="skill-cat">
+        <div class="skill-cat-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt=""/>Languages</div>
+        <div class="sk-item"><div class="sk-row"><span>Python</span><span class="sk-pct">90%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="90"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>SQL</span><span class="sk-pct">80%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="80"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>JavaScript</span><span class="sk-pct">65%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="65"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>HTML / CSS</span><span class="sk-pct">72%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="72"></div></div></div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="" style="filter:invert(0.8) sepia(1) saturate(2) hue-rotate(100deg)"/>Frameworks</div>
+        <div class="sk-item"><div class="sk-row"><span>Django</span><span class="sk-pct">82%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="82"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>Flask</span><span class="sk-pct">70%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="70"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>Selenium</span><span class="sk-pct">85%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="85"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>LangChain</span><span class="sk-pct">70%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="70"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>OpenCV / MediaPipe</span><span class="sk-pct">72%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="72"></div></div></div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt=""/>Database &amp; Tools</div>
+        <div class="sk-item"><div class="sk-row"><span>MySQL</span><span class="sk-pct">78%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="78"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>SQLite</span><span class="sk-pct">80%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="80"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>Git / GitHub</span><span class="sk-pct">78%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="78"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>Linux (Basics)</span><span class="sk-pct">55%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="55"></div></div></div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-name"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" alt=""/>Testing &amp; Practices</div>
+        <div class="sk-item"><div class="sk-row"><span>Manual Testing</span><span class="sk-pct">75%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="75"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>Selenium Automation</span><span class="sk-pct">82%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="82"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>OOP Principles</span><span class="sk-pct">85%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="85"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span>CRUD / REST APIs</span><span class="sk-pct">80%</span></div><div class="sk-bar"><div class="sk-fill" data-pct="80"></div></div></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="section-header fade-in"><span class="section-num">04.</span><h2 class="section-title">Projects</h2><div class="section-line"></div></div>
+    <div class="projects-grid">
+      <div class="proj-card fade-in">
+        <div class="proj-num">PROJECT_01 &middot; 2025</div>
+        <div class="proj-name">AI-Powered Web Scraping &amp; Extraction Tool</div>
+        <div class="proj-tech-logos">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" title="Python"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg" title="Selenium"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg" title="Streamlit"/>
+        </div>
+        <p class="proj-desc">Scalable scraping system using LLMs for intelligent summarization of dynamic web content via DOM chunking.</p>
+        <div class="proj-hi"><span>Reduced manual data collection effort by ~70%</span><span>Improved extraction speed by ~60%</span><span>Processes 1000+ lines of HTML per request</span></div>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">BeautifulSoup</span><span class="tag">LangChain</span><span class="tag">Ollama</span><span class="tag">Streamlit</span></div>
+        <a href="https://github.com/tushar177git/Web-Scrapper" target="_blank" class="proj-link">&#8997; GitHub</a>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-num">PROJECT_02 &middot; 2025</div>
+        <div class="proj-name">Webcam-Based Fruit Ninja Game</div>
+        <div class="proj-tech-logos">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" title="Python"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" title="OpenCV"/>
+        </div>
+        <p class="proj-desc">Real-time gesture-controlled game using webcam &mdash; no hardware controllers. Slice fruits with hand gestures.</p>
+        <div class="proj-hi"><span>20&ndash;25 FPS on standard webcam hardware</span><span>&gt;90% gesture recognition accuracy</span><span>~30% improved gameplay responsiveness</span></div>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span></div>
+        <a href="https://github.com/tushar177git/WebCam-Fruit-Ninja-" target="_blank" class="proj-link">&#8997; GitHub</a>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-num">PROJECT_03 &middot; 2024</div>
+        <div class="proj-name">Android App &mdash; Disaster Evacuation System</div>
+        <div class="proj-tech-logos">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" title="Android"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" title="JavaScript"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" title="HTML5"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" title="CSS3"/>
+        </div>
+        <p class="proj-desc">Disaster management app with real-time location-based alerts and safe route guidance with GPS integration.</p>
+        <div class="proj-hi"><span>~40% improvement in UI accessibility</span><span>GPS precision within 5&ndash;10 metre accuracy</span></div>
+        <div class="proj-tags"><span class="tag">Android</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GPS API</span></div>
+        <a href="https://github.com/tushar177git/AndroidApp_DisasterEvacuation" target="_blank" class="proj-link">&#8997; GitHub</a>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-num">PROJECT_04 &middot; 2023</div>
+        <div class="proj-name">Django Task Manager Web Application</div>
+        <div class="proj-tech-logos">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" title="Python"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" title="Django" style="filter:invert(0.75) sepia(1) saturate(2) hue-rotate(100deg)"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" title="SQLite"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" title="Git"/>
+        </div>
+        <p class="proj-desc">Full-stack task management app with user auth, session management, and complete CRUD via Django ORM.</p>
+        <div class="proj-hi"><span>Full CRUD: create, update, delete, track tasks</span><span>User authentication + session management</span><span>Scalable clean MVC architecture</span></div>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">SQLite</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Git</span></div>
+        <a href="https://github.com/tushar177git/django-task-manager" target="_blank" class="proj-link">&#8997; GitHub</a>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-num">PROJECT_05 &middot; 2024</div>
+        <div class="proj-name">Flask Calculator</div>
+        <div class="proj-tech-logos">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" title="Python"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" title="Flask" style="filter:invert(0.85)"/>
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" title="HTML5"/>
+        </div>
+        <p class="proj-desc">Lightweight web-based calculator with Flask demonstrating RESTful routing, form handling, and server-side computation.</p>
+        <div class="proj-hi"><span>Server-side arithmetic via Flask routes</span><span>Clean HTML/CSS frontend interface</span></div>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+        <a href="https://github.com/tushar177git/Flask-calculator-project" target="_blank" class="proj-link">&#8997; GitHub</a>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-num">PROJECT_06 &middot; 2025</div>
+        <div class="proj-name">Cover Letter Generator</div>
+        <div class="proj-tech-logos">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" title="Python"/>
+        </div>
+        <p class="proj-desc">AI-powered tool generating tailored cover letters from job descriptions using LLM capabilities for professional output.</p>
+        <div class="proj-hi"><span>AI-generated, job-specific cover letters</span><span>Accepts job description as context input</span><span>Saves time in job application workflows</span></div>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">LLM</span><span class="tag">AI</span></div>
+        <a href="https://github.com/tushar177git/CoverLetterGenerator" target="_blank" class="proj-link">&#8997; GitHub</a>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">TUSHAR.dev</div>
+    <div class="footer-copy">&copy; 2026 &middot; Open to opportunities</div>
+    <div class="footer-socials">
+      <a href="https://github.com/tushar177git" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/tushar-s-b8071b23b" target="_blank">LinkedIn</a>
+      <a href="mailto:thusharsurabhi999@gmail.com">Email</a>
+    </div>
+  </footer>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page-interests">
+  <div class="interest-hero">
+    <div class="ih-icon">&#127918;</div>
+    <div>
+      <div class="ih-tag">// Personal Interests &middot; Gaming Profile</div>
+      <div class="ih-name">Open World Explorer</div>
+      <p class="ih-sub">Passionate open-world gamer with deep experience across Rockstar's flagship titles. Years of exploratory gameplay built a sharp eye for world design, physics systems, NPC behaviour, and gameplay edge cases &mdash; skills that translate directly into game testing.</p>
+    </div>
+  </div>
+  <div class="inner">
+    <div class="section-header fade-in"><span class="section-num">01.</span><h2 class="section-title">Why Gaming Makes Me a Better Tester</h2><div class="section-line"></div></div>
+    <div class="tester-box fade-in">
+      <div class="tester-box-title">// Transferable Skills &rarr; Game QA</div>
+      <div class="tester-skills-grid">
+        <div class="tester-skill"><div class="ts-icon">&#128269;</div><div><div class="ts-name">Bug Detection</div><div class="ts-desc">Hundreds of hours spotting texture glitches, physics anomalies, collision failures, and NPC pathfinding errors in complex open worlds.</div></div></div>
+        <div class="tester-skill"><div class="ts-icon">&#128506;&#65039;</div><div><div class="ts-name">World &amp; Map Exploration</div><div class="ts-desc">Systematic exploration of large-scale maps &mdash; finding out-of-bounds areas, invisible walls, LOD pop-in, and environment inconsistencies.</div></div></div>
+        <div class="tester-skill"><div class="ts-icon">&#9881;&#65039;</div><div><div class="ts-name">Mechanics Understanding</div><div class="ts-desc">Deep familiarity with game systems &mdash; combat, physics, economy, wanted systems, mission scripting &mdash; enabling targeted stress testing.</div></div></div>
+        <div class="tester-skill"><div class="ts-icon">&#128203;</div><div><div class="ts-name">Reproducible Reporting</div><div class="ts-desc">Ability to reproduce glitches consistently and describe steps precisely &mdash; essential for writing clear, actionable QA bug reports.</div></div></div>
+        <div class="tester-skill"><div class="ts-icon">&#127919;</div><div><div class="ts-name">Attention to Detail</div><div class="ts-desc">Noticing subtle continuity errors, audio sync issues, dialogue mismatches, and minor visual artefacts that casual players miss entirely.</div></div></div>
+        <div class="tester-skill"><div class="ts-icon">&#129514;</div><div><div class="ts-name">Edge Case Thinking</div><div class="ts-desc">Naturally pushing game limits &mdash; unusual input sequences, boundary conditions, and unexpected player behaviour that trigger rare bugs.</div></div></div>
+      </div>
+    </div>
+    <div class="gaming-stats fade-in">
+      <div class="game-stat"><div class="gs-num">4+</div><div class="gs-label">Rockstar Titles</div></div>
+      <div class="game-stat"><div class="gs-num">1000+</div><div class="gs-label">Hours Played</div></div>
+      <div class="game-stat"><div class="gs-num">100%</div><div class="gs-label">GTA V Completion</div></div>
+      <div class="game-stat"><div class="gs-num">50+</div><div class="gs-label">Bugs Noted</div></div>
+      <div class="game-stat"><div class="gs-num">8+</div><div class="gs-label">Years Gaming</div></div>
+    </div>
+    <div class="section-header fade-in"><span class="section-num">02.</span><h2 class="section-title">Games I Know Inside Out</h2><div class="section-line"></div></div>
+    <div class="games-grid">
+      <div class="game-card fade-in">
+        <div class="game-banner">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="g1a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0a1628"/><stop offset="100%" style="stop-color:#0d2218"/></linearGradient><linearGradient id="g1b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ff6b00;stop-opacity:0.7"/><stop offset="100%" style="stop-color:#ff9500;stop-opacity:0"/></linearGradient></defs>
+            <rect width="400" height="160" fill="url(#g1a)"/><rect width="400" height="80" fill="url(#g1b)"/>
+            <rect x="0" y="90" width="400" height="70" fill="#071a10"/>
+            <rect x="20" y="65" width="18" height="40" fill="#0a2a15"/><rect x="45" y="50" width="22" height="55" fill="#0c2f18"/><rect x="75" y="70" width="14" height="35" fill="#091e12"/><rect x="95" y="42" width="28" height="63" fill="#0e3520"/><rect x="130" y="58" width="16" height="47" fill="#0b2814"/><rect x="155" y="35" width="32" height="70" fill="#103d25"/><rect x="196" y="60" width="20" height="45" fill="#0c2f1a"/><rect x="225" y="48" width="25" height="57" fill="#0e3822"/><rect x="260" y="72" width="16" height="33" fill="#091e12"/><rect x="285" y="40" width="30" height="65" fill="#103d25"/><rect x="325" y="62" width="20" height="43" fill="#0c2f1a"/><rect x="355" y="52" width="24" height="53" fill="#0e3820"/>
+            <rect x="100" y="48" width="3" height="3" fill="#ff9500" opacity="0.8"/><rect x="162" y="42" width="3" height="3" fill="#ff6b00" opacity="0.9"/><rect x="230" y="55" width="3" height="3" fill="#ff6b00" opacity="0.7"/><rect x="290" y="48" width="3" height="3" fill="#ffcc00" opacity="0.9"/>
+            <ellipse cx="200" cy="0" rx="180" ry="60" fill="#ff6b00" opacity="0.12"/>
+            <text x="332" y="33" font-size="26" fill="#ff9500" opacity="0.9">&#9733;</text>
+          </svg>
+          <div class="gbc"><div class="gtitle">GRAND THEFT AUTO V</div><div class="gsub">Rockstar Games &middot; 2013</div></div>
+        </div>
+        <div class="game-body">
+          <div class="game-year">Played since Launch &middot; 100% Completion</div>
+          <p class="game-desc">The most expansive open world in gaming. Completed all story missions, side quests, and collectibles. Extensive GTA Online experience across Los Santos and Blaine County.</p>
+          <div class="game-tested-label">// QA Observations</div>
+          <div class="game-tested"><span>NPC AI Behaviour</span><span>Mission Scripting</span><span>Physics Glitches</span><span>Terrain Clipping</span><span>Online Desync</span><span>Wanted System</span></div>
+        </div>
+      </div>
+      <div class="game-card fade-in">
+        <div class="game-banner">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="g2a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a0800"/><stop offset="100%" style="stop-color:#1a0a00"/></linearGradient><linearGradient id="g2b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#8b1a00;stop-opacity:0.8"/><stop offset="100%" style="stop-color:#cc4400;stop-opacity:0"/></linearGradient></defs>
+            <rect width="400" height="160" fill="url(#g2a)"/><rect width="400" height="100" fill="url(#g2b)"/>
+            <polygon points="0,160 0,100 60,55 120,90 180,40 250,80 310,50 370,70 400,58 400,160" fill="#110600"/>
+            <polygon points="0,160 0,115 40,85 90,110 150,75 210,100 280,70 340,95 400,80 400,160" fill="#1a0900"/>
+            <circle cx="50" cy="20" r="1" fill="#fff" opacity="0.6"/><circle cx="120" cy="12" r="1.5" fill="#fff" opacity="0.8"/><circle cx="200" cy="18" r="1" fill="#fff" opacity="0.5"/><circle cx="280" cy="10" r="1" fill="#fff" opacity="0.7"/><circle cx="350" cy="22" r="1.5" fill="#fff" opacity="0.6"/>
+            <circle cx="320" cy="28" r="12" fill="#cc7722" opacity="0.5"/><circle cx="326" cy="24" r="10" fill="#1a0800" opacity="0.7"/>
+            <ellipse cx="200" cy="155" rx="200" ry="30" fill="#cc3300" opacity="0.15"/>
+          </svg>
+          <div class="gbc"><div class="gtitle">RED DEAD REDEMPTION 2</div><div class="gsub">Rockstar Games &middot; 2018</div></div>
+        </div>
+        <div class="game-body">
+          <div class="game-year">90%+ Completion &middot; Story + Online</div>
+          <p class="game-desc">Rockstar's masterpiece of world-building. Hundreds of hours observing wildlife AI, honour system mechanics, dynamic weather, and the most detailed NPC ecosystem in gaming history.</p>
+          <div class="game-tested-label">// QA Observations</div>
+          <div class="game-tested"><span>Wildlife AI</span><span>Weather System</span><span>Honour Logic</span><span>Horse Physics</span><span>Camp Events</span><span>Dialogue Trees</span></div>
+        </div>
+      </div>
+      <div class="game-card fade-in">
+        <div class="game-banner">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="g3a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0d0020"/><stop offset="100%" style="stop-color:#0a0018"/></linearGradient><linearGradient id="g3b" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#ff00aa;stop-opacity:0.5"/><stop offset="50%" style="stop-color:#aa00ff;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#00aaff;stop-opacity:0.2"/></linearGradient></defs>
+            <rect width="400" height="160" fill="url(#g3a)"/><rect width="400" height="160" fill="url(#g3b)"/>
+            <rect x="30" y="80" width="6" height="60" fill="#1a0035" rx="3"/><ellipse cx="33" cy="78" rx="20" ry="12" fill="#220045" opacity="0.9"/>
+            <rect x="350" y="75" width="6" height="65" fill="#1a0035" rx="3"/><ellipse cx="353" cy="73" rx="20" ry="12" fill="#220045" opacity="0.9"/>
+            <rect x="60" y="50" width="30" height="90" fill="#120028"/><rect x="110" y="65" width="40" height="75" fill="#0e0022"/><rect x="200" y="45" width="35" height="95" fill="#120028"/><rect x="280" y="60" width="32" height="80" fill="#0e0022"/><rect x="330" y="55" width="28" height="85" fill="#120028"/>
+            <rect x="115" y="72" width="4" height="4" fill="#ff00ff" opacity="0.9" rx="1"/><rect x="205" y="58" width="4" height="4" fill="#aa00ff" opacity="0.9" rx="1"/><rect x="285" y="68" width="4" height="4" fill="#ff00aa" opacity="0.8" rx="1"/>
+            <ellipse cx="200" cy="158" rx="200" ry="20" fill="#ff00aa" opacity="0.08"/>
+          </svg>
+          <div class="gbc"><div class="gtitle">GTA VICE CITY</div><div class="gsub">Rockstar Games &middot; 2002</div></div>
+        </div>
+        <div class="game-body">
+          <div class="game-year">Full Completion &middot; Classic Replay</div>
+          <p class="game-desc">The 80s neon classic that defined open-world crime games. Multiple playthroughs gave intimate knowledge of mission scripting, vehicle handling quirks, and the iconic wanted star system.</p>
+          <div class="game-tested-label">// QA Observations</div>
+          <div class="game-tested"><span>Mission Triggers</span><span>Vehicle Physics</span><span>Wanted System</span><span>Map Boundaries</span><span>Audio Sync</span><span>Save System</span></div>
+        </div>
+      </div>
+      <div class="game-card fade-in">
+        <div class="game-banner">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="g4a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#001020"/><stop offset="100%" style="stop-color:#000c18"/></linearGradient><linearGradient id="g4b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#00aa44;stop-opacity:0.25"/><stop offset="100%" style="stop-color:#00cc66;stop-opacity:0"/></linearGradient></defs>
+            <rect width="400" height="160" fill="url(#g4a)"/><rect width="400" height="160" fill="url(#g4b)"/>
+            <rect x="0" y="120" width="400" height="40" fill="#001020"/>
+            <rect x="30" y="136" width="40" height="2" fill="#ffcc00" opacity="0.4"/><rect x="110" y="136" width="40" height="2" fill="#ffcc00" opacity="0.4"/><rect x="200" y="136" width="40" height="2" fill="#ffcc00" opacity="0.4"/><rect x="290" y="136" width="40" height="2" fill="#ffcc00" opacity="0.4"/>
+            <rect x="0" y="40" width="25" height="90" fill="#00152a"/><rect x="60" y="30" width="35" height="100" fill="#001830"/><rect x="105" y="50" width="28" height="80" fill="#00152a"/><rect x="145" y="35" width="32" height="95" fill="#001428"/><rect x="190" y="25" width="40" height="105" fill="#001830"/><rect x="245" y="45" width="30" height="85" fill="#00152a"/><rect x="285" y="38" width="36" height="92" fill="#001428"/><rect x="330" y="55" width="28" height="75" fill="#001020"/><rect x="368" y="45" width="32" height="85" fill="#00152a"/>
+            <rect x="65" y="38" width="4" height="4" fill="#00ff66" opacity="0.8" rx="1"/><rect x="195" y="32" width="4" height="4" fill="#00ff66" opacity="0.9" rx="1"/><rect x="290" y="45" width="4" height="4" fill="#00ff66" opacity="0.8" rx="1"/>
+            <circle cx="100" cy="18" r="1" fill="#fff" opacity="0.5"/><circle cx="250" cy="12" r="1" fill="#fff" opacity="0.6"/>
+          </svg>
+          <div class="gbc"><div class="gtitle">GTA SAN ANDREAS</div><div class="gsub">Rockstar Games &middot; 2004</div></div>
+        </div>
+        <div class="game-body">
+          <div class="game-year">Full Completion &middot; Multiple Playthroughs</div>
+          <p class="game-desc">Three cities, rural countryside, and the most complex character system of its era. Deep familiarity with gang territory mechanics, skill progression, and the vast open world spanning Los Santos, San Fierro, and Las Venturas.</p>
+          <div class="game-tested-label">// QA Observations</div>
+          <div class="game-tested"><span>Territory AI</span><span>Skill Systems</span><span>Spawn Logic</span><span>Vehicle Variety</span><span>Mission Flow</span><span>World Streaming</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-header fade-in"><span class="section-num">03.</span><h2 class="section-title">Game Tester Profile</h2><div class="section-line"></div></div>
+    <div class="tester-profile-grid fade-in">
+      <div>
+        <div class="pb-title">// What I Bring to QA</div>
+        <ul class="profile-list">
+          <li><strong>Methodical exploration</strong> &mdash; habit of exhausting every map area, side activity, and optional mechanic before progressing</li>
+          <li><strong>Glitch documentation</strong> &mdash; naturally screenshot and note reproducible bugs with location, conditions, and exact steps</li>
+          <li><strong>Cross-version awareness</strong> &mdash; played patched and unpatched versions, understands how updates affect existing systems</li>
+          <li><strong>Stress testing mindset</strong> &mdash; deliberately pushes game limits: stacking missions, overloading NPCs, testing boundary conditions</li>
+          <li><strong>Audio-visual sensitivity</strong> &mdash; notices missing sound cues, texture pop-in, shadow artefacts, and animation glitches</li>
+          <li><strong>Player perspective</strong> &mdash; evaluates UX from a real player's point of view, not just a technical checklist</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pb-title">// Gaming Profile</div>
+        <ul class="profile-list">
+          <li><strong>Primary genre:</strong> Open World Action-Adventure</li>
+          <li><strong>Favourite titles:</strong> GTA V, RDR2, Vice City, San Andreas</li>
+          <li><strong>Platforms:</strong> PC, PlayStation</li>
+          <li><strong>Gaming style:</strong> 100% completion, exploration-first</li>
+          <li><strong>Modding experience:</strong> Basic PC mods &mdash; understanding of game files, asset loading, and config systems</li>
+          <li><strong>Community:</strong> Active in gaming forums, familiar with bug reporting culture and patch note analysis</li>
+        </ul>
+        <div style="margin-top:1.5rem;">
+          <div class="pb-title">// Genre Expertise</div>
+          <div class="genre-tags">
+            <span class="gtag p">Open World</span><span class="gtag p">Action-Adventure</span><span class="gtag p">Sandbox</span>
+            <span class="gtag s">RPG Elements</span><span class="gtag s">Story-Driven</span><span class="gtag s">Crime / Narrative</span><span class="gtag s">Online Multiplayer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">TUSHAR.dev</div>
+    <div class="footer-copy">&copy; 2026 &middot; Open to opportunities</div>
+    <div class="footer-socials">
+      <a href="https://github.com/tushar177git" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/tushar-s-b8071b23b" target="_blank">LinkedIn</a>
+      <a href="mailto:thusharsurabhi999@gmail.com">Email</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('page-'+name).classList.add('active');
+  var tab=document.getElementById('tab-'+name);
+  if(tab)tab.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(function(){
+    document.querySelectorAll('.page.active .fade-in').forEach(function(el){observer.observe(el);});
+    document.querySelectorAll('.page.active .sk-fill').forEach(function(b){b.style.width=b.dataset.pct+'%';});
+  },80);
+}
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08});
+document.querySelectorAll('.page.active .fade-in').forEach(function(el){observer.observe(el);});
+</script>
+</body>
+</html>
